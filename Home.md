@@ -2,15 +2,14 @@
 
 ## Organisation
 
-The `gtecs` Python package is split across multiple repositories:
+The `gtecs` Python package is split across multiple GitHub repositories:
 * `gtecs-common` (https://github.com/GOTO-OBS/gtecs-common) - common functions and utilities that are used by other G-TeCS modules.
 * `gtecs-control` (https://github.com/GOTO-OBS/gtecs-control) - functions and scripts for telescope hardware control and autonomous observing.
-  * Prior to the 2021 reorganisation this was the main G-TeCS repository (https://github.com/GOTO-OBS/g-tecs)
 * `gtecs-obs` (https://github.com/GOTO-OBS/gtecs-obs) - functions and scripts relating to organising and scheduling observations.
-  * Prior to the 2021 reorganisation this repository was called ObsDB (https://github.com/GOTO-OBS/goto-obsdb)
 * `gtecs-alert` (https://github.com/GOTO-OBS/gtecs-alert) - functions and scripts for receiving and processing transient astronomical events.
-  * Prior to the 2021 reorganisation this repository was called GOTO-alert (https://github.com/GOTO-OBS/goto-alert)
 * `gtecs-simulations` (https://github.com/GOTO-OBS/gtecs-simulations) - functions and scripts for simulating follow-up observations with GOTO.
+
+> Prior to the 2021 reorganisation `gtecs-control`, `gtecs-obs` and `gtecs-alert` were called [G-TeCS](https://github.com/GOTO-OBS/g-tecs), [ObsDB](https://github.com/GOTO-OBS/goto-obsdb) and [GOTO-alert](https://github.com/GOTO-OBS/goto-alert) respectively.
 
 There are also two related repositories that are used by G-TeCS but are nonetheless stand-alone packages:
 * `goto-tile` (https://github.com/GOTO-OBS/goto-tile) - functions for generating sky grids and processing transient event skymaps.
