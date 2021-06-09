@@ -6,7 +6,7 @@ The `gtecs` Python package is split across multiple repositories:
 * `gtecs-common` (https://github.com/GOTO-OBS/gtecs-common) - common functions and utilities that are used by other G-TeCS modules.
 * `gtecs-control` (https://github.com/GOTO-OBS/gtecs-control) - functions and scripts for telescope hardware control and autonomous observing.
   * Prior to the 2021 reorganisation this was the main G-TeCS repository (https://github.com/GOTO-OBS/g-tecs)
-* `gtecs-scheduling` (https://github.com/GOTO-OBS/gtecs-control) - functions and scripts relating to organising and scheduling targets.
+* `gtecs-obs` (https://github.com/GOTO-OBS/gtecs-obs) - functions and scripts relating to organising and scheduling observations.
   * Prior to the 2021 reorganisation this repository was called ObsDB (https://github.com/GOTO-OBS/goto-obsdb)
 * `gtecs-alert` (https://github.com/GOTO-OBS/gtecs-alert) - functions and scripts for receiving and processing transient astronomical events.
   * Prior to the 2021 reorganisation this repository was called GOTO-alert (https://github.com/GOTO-OBS/goto-alert)
