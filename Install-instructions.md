@@ -7,18 +7,25 @@ This page should detail how to install and setup G-TeCS and its sibling modules.
 * `python3-devel`
 * `git`
 
-### Inter-dependencies
-* `gototile` doesn't require any of the others, it came first after all.
-* `obsdb` was split off from the main G-TeCS module exactly so it could be standalone. Some of the scripts require GOTO-tile to create sky grids, but the main database interaction doesn't require any of the others.
-* `gotoalert` requires GOTO-tile to map events onto the grid and ObsDB to be able to insert them into the database.
-* `gtecs` requires ObsDB in a lot of places, and the sentinel is built around GOTO-alert. To use any of the FLI-related daemons `fliapi` has to be installed too, even for the fake simulators.
+### Introduction
+The GOTO telescope control code is split across multiple GitHub repositories, which are all inter-dependent:
+* `gtecs-common` doesn't require any of the other packages to be installed, but it is a requirement of the others.
+* `gtecs-obs` contains the structure of the observation database and scheduling code, and only requires `gtecs-common` (and GOTO-tile, see below)
+* `gtecs-alert` contains code for handling transient alerts, and requires `gtecs-common` and `gtecs-obs` (and GOTO-tile)
+* `gtecs-control` contains the telescope control code, and requires all three of the above (although that will change eventually - see https://github.com/GOTO-OBS/g-tecs/issues/496) as well as FLI-API (see below)
+* `gtecs-simulations` contains code for simulating the telescopes, and essentially replaces anything in `gtecs-control`. It currently requires every other module.
 
-Therefore if you want to get G-TeCS working fully I'd recommend installing in this order:
+There are two other modules that are sort of independent and therefore should be mentioned here:
+* GOTO-tile is used for tiling the sky and handling event skymaps, but it tecnically doesn't do anything specific to GOTO. Therefore it's not part of G-TeCS, and ultimately I plan to refactor it into it's own public package (renaming it to remove GOTO).
+* FLI-API is a Cython package to control the FLI cameras, it is separate from the main `gtecs-control` package as it has to be installed in a specific way.
+
+If you want to get G-TeCS working fully I'd recommend installing in this order:
 1. [GOTO-tile](https://github.com/GOTO-OBS/goto-tile)
-2. [ObsDB](https://github.com/GOTO-OBS/goto-obsdb)
-3. [GOTO-alert](https://github.com/GOTO-OBS/goto-alert)
-4. [FLI-API](https://github.com/GOTO-OBS/fli-api)
-5. [G-TeCS](https://github.com/GOTO-OBS/g-tecs)
+2. [`gtecs-common`](https://github.com/GOTO-OBS/gtecs-common)
+3. [`gtecs-obs`](https://github.com/GOTO-OBS/gtecs-obs) ([old](https://github.com/GOTO-OBS/goto-obsdb))
+4. [`gtecs-alert`](https://github.com/GOTO-OBS/gtecs-alert) ([old](https://github.com/GOTO-OBS/goto-alert))
+5. [FLI-API](https://github.com/GOTO-OBS/fli-api)
+6. [`gtecs-control`](https://github.com/GOTO-OBS/gtecs-control) ([old](https://github.com/GOTO-OBS/g-tecs))
 
 ### Installation instructions
 
